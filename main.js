@@ -113,10 +113,10 @@ if (isSearchPage) {
         // control — `{{name}}` (the default string-form templating) escapes for
         // you if you would rather not build markup by hand.
         item: (hit) => `
-          <article>
+          <div>
             <h2 style="font-size:1rem;margin:0 0 4px">${hit.name}</h2>
             <p style="margin:0;opacity:.7">$${hit.price} — ${hit.brand || 'unbranded'}</p>
-          </article>
+          </div>
         `,
       },
     }),
