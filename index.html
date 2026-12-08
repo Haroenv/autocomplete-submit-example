@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InstantSearch.js autocomplete: Enter goes to the search page</title>
+
+    <!-- No build step. The browser resolves the bare imports in main.js through
+         this map, so the demo runs the published 4.124.0 package as-is. On your
+         own site you install the packages and drop this map. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "algoliasearch": "https://esm.sh/algoliasearch@5.65.1",
+          "instantsearch.js": "https://esm.sh/instantsearch.js@4.124.0",
+          "instantsearch.js/es/widgets": "https://esm.sh/instantsearch.js@4.124.0/es/widgets"
+        }
+      }
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/instantsearch.css@8.25.0/themes/satellite.css"
+    />
+
+    <style>
+      body {
+        margin: 0 auto;
+        max-width: 720px;
+        padding: 24px 16px 64px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          sans-serif;
+        color: #111f2b;
+      }
+      header {
+        margin-bottom: 24px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 8px;
+      }
+      .note {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #4b5c6b;
+        background: #f2f6fa;
+        border-left: 3px solid #0089ff;
+        padding: 10px 14px;
+        margin: 0 0 16px;
+      }
+      .note code {
+        background: #e3ecf4;
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+      .note p {
+        margin: 0 0 8px;
+      }
+      .note p:last-child {
+        margin-bottom: 0;
+      }
+      #status {
+        font-size: 13px;
+        color: #4b5c6b;
+        margin-top: 8px;
+      }
+      #status b {
+        color: #111f2b;
+      }
+      a {
+        color: #0061bd;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Type <code>phone</code>, then press Enter</h1>
+
+      <div class="note">
+        <p>
+          Press Enter with the text as typed — don’t arrow down to a suggestion
+          first. This is about <em>free text</em>. With
+          <code>submitTarget: "page"</code> (the default) and a
+          <code>getSearchPageURL</code>, Enter must leave the header and open the
+          search page. Arrowing to a suggestion first goes to the same page with
+          that suggestion’s query, through <code>getURL</code>.
+        </p>
+        <p>
+          Not navigating? The usual cause is <code>submitTarget: "panel"</code>,
+          which is the <em>other</em> answer to the other question — it keeps
+          results inside the dropdown and can never navigate. It needs
+          <strong>instantsearch.js 4.124.0</strong> too: up to and including
+          4.123.1 the widget ignored <code>getSearchPageURL</code> for typed
+          text, so this did nothing. Details in the
+          <a href="https://github.com/Haroenv/autocomplete-submit-example"
+            >README</a
+          >.
+        </p>
+      </div>
+
+      <div id="autocomplete"></div>
+      <p id="status"></p>
+    </header>
+
+    <!-- Rendered only when the URL says we are on the search page. -->
+    <main id="search-page" hidden>
+      <div id="stats"></div>
+      <div id="hits"></div>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

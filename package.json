@@ -1,0 +1,9 @@
+{
+  "name": "autocomplete-submit-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "InstantSearch.js autocomplete: free-text Enter navigates to the search page",
+  "scripts": {
+    "start": "npx --yes serve . -l 1234"
+  }
+}
