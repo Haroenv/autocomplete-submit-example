@@ -4,7 +4,8 @@ The smallest working setup where typing in the search box and pressing Enter
 goes to the search page, while a highlighted suggestion still goes to its own
 URL.
 
-**Live demo:** <https://haroenv.github.io/autocomplete-submit-example/>
+**Live demo:** <https://haroen.me/autocomplete-submit-example/>
+(mirrored on <https://haroenv.github.io/autocomplete-submit-example/>)
 
 Type `phone`, press Enter (no arrow keys — this is about free text), and the
 page navigates to `?page=search&query=phone` and renders the results.
