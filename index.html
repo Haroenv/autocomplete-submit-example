@@ -7,13 +7,21 @@
 
     <!-- No build step. The browser resolves the bare imports in main.js through
          this map, so the demo runs the published 4.124.0 package as-is. On your
-         own site you install the packages and drop this map. -->
+         own site you install the packages and drop this map.
+
+         `deps=preact@10` is not decoration. InstantSearch renders with preact and
+         hands templates an `html` tagged template built on preact's `h`; esm.sh
+         resolves the copy behind that second one to preact 11, so a template like
+         html`<div>${item.name}</div>` is a vnode from a different preact than the
+         one mounting it — and it renders as nothing, with no error. Pinning the
+         dependency to the 10 line InstantSearch itself uses puts both back on one
+         copy. A bundler does this for you by deduping node_modules. -->
     <script type="importmap">
       {
         "imports": {
           "algoliasearch": "https://esm.sh/algoliasearch@5.65.1",
-          "instantsearch.js": "https://esm.sh/instantsearch.js@4.124.0",
-          "instantsearch.js/es/widgets": "https://esm.sh/instantsearch.js@4.124.0/es/widgets"
+          "instantsearch.js": "https://esm.sh/instantsearch.js@4.124.0?deps=preact@10",
+          "instantsearch.js/es/widgets": "https://esm.sh/instantsearch.js@4.124.0/es/widgets?deps=preact@10"
         }
       }
     </script>
@@ -73,16 +81,19 @@
   </head>
   <body>
     <header>
-      <h1>Type <code>phone</code>, then press Enter</h1>
+      <h1>Type <code>phone</code>, then click one — or press Enter</h1>
 
       <div class="note">
         <p>
-          Press Enter with the text as typed — don’t arrow down to a suggestion
-          first. This is about <em>free text</em>. With
-          <code>submitTarget: "page"</code> (the default) and a
-          <code>getSearchPageURL</code>, Enter must leave the header and open the
-          search page. Arrowing to a suggestion first goes to the same page with
-          that suggestion’s query, through <code>getURL</code>.
+          The panel has two sources: <strong>Suggestions</strong>, records that
+          are themselves queries, and <strong>Products</strong>, records that are
+          things. Clicking either row, arrowing to it and pressing Enter, and
+          pressing Enter with the text as typed all leave the header and open the
+          search page — the last one through
+          <code>getSearchPageURL</code> (the default <code>submitTarget: "page"</code>),
+          the rows through their own <code>getURL</code>. Mouse and keyboard have
+          to agree; if a row only answers to the keyboard, your item template
+          dropped <code>onSelect</code>.
         </p>
         <p>
           Not navigating? The usual cause is <code>submitTarget: "panel"</code>,
@@ -109,6 +120,6 @@
 
     <!-- GitHub Pages caches a .js file for a day, so the version in this query
          string is what makes an edit show up. Bump it when main.js changes. -->
-    <script type="module" src="./main.js?v=2"></script>
+    <script type="module" src="./main.js?v=4"></script>
   </body>
 </html>

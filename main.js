@@ -63,16 +63,54 @@ headerSearch.addWidgets([
     // navigate, whatever `getSearchPageURL` returns. One value per widget.
     submitTarget: 'page',
     getSearchPageURL: searchPageURL,
+
+    // Both item templates below pass `onClick=${onSelect}` to the markup they
+    // render. That is on you as soon as you write your own `templates.item`: the
+    // widget hands the row to the template and keeps only its own keyboard
+    // handling, so a template that drops `onSelect` still works with ArrowDown +
+    // Enter but goes quiet under the mouse. The built-in templates call it, and
+    // the JS, React and Vue flavours all leave that to the template.
+    //
+    // Two sources, so the panel shows both kinds of record you can put in it:
+    // suggestions (records that are themselves queries) and products (records
+    // that are things). They behave the same way here on purpose — both go to
+    // the search page — and the same way as each other on the keyboard.
+    showQuerySuggestions: {
+      // Algolia's demo Query Suggestions index for `instant_search`. On your
+      // site this is the Query Suggestions index you configured in the dashboard.
+      indexName: 'instant_search_demo_query_suggestions',
+      searchParameters: { hitsPerPage: 4 },
+      getURL: searchPageURL,
+      templates: {
+        header: (_, { html }) => html`
+          <span class="ais-AutocompleteIndexHeaderTitle">Suggestions</span>
+          <span class="ais-AutocompleteIndexHeaderLine" />
+        `,
+        item: ({ item, onSelect }, { html }) => html`
+          <div class="ais-AutocompleteItemWrapper" onClick=${onSelect}>
+            ${item.query}
+          </div>
+        `,
+      },
+    },
     indices: [
       {
         indexName: INDEX_NAME,
-        // Same function, handed the item instead of the UI state: a highlighted
-        // suggestion navigates on Enter through this one rather than through
-        // getSearchPageURL. Point it at a record page to send suggestions
-        // somewhere else.
+        searchParameters: { hitsPerPage: 4 },
+        // Same function, handed the item instead of the UI state: selecting an
+        // item navigates through this one rather than through getSearchPageURL.
+        // Point it at a record page to send product rows somewhere else.
         getURL: searchPageURL,
         templates: {
-          item: ({ item }, { html }) => html`${item.name}`,
+          header: (_, { html }) => html`
+            <span class="ais-AutocompleteIndexHeaderTitle">Products</span>
+            <span class="ais-AutocompleteIndexHeaderLine" />
+          `,
+          item: ({ item, onSelect }, { html }) => html`
+            <div class="ais-AutocompleteItemWrapper" onClick=${onSelect}>
+              ${item.name}
+            </div>
+          `,
         },
       },
     ],
@@ -106,9 +144,9 @@ if (isSearchPage) {
     hits({
       container: '#hits',
       templates: {
-        // The `hits` widget calls this with the hit itself, unlike the
-        // autocomplete item template above. It needs an HTML string back: the
-        // `html` tagged template the autocomplete accepts renders nothing here.
+        // The `hits` widget calls this with the hit itself, unlike the autocomplete
+        // item template above, which gets `{ item, onSelect, onApply }`. Returning a
+        // string is enough here because nothing in this row needs an event handler.
         // A returned string is inserted as HTML, so escape anything you do not
         // control — `{{name}}` (the default string-form templating) escapes for
         // you if you would rather not build markup by hand.
