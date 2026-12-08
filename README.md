@@ -5,7 +5,8 @@ with the text as typed goes to the search page, and so does clicking or
 selecting a suggestion from either of its two sources.
 
 **Live demo:** <https://haroen.me/autocomplete-submit-example/>
-(mirrored on <https://haroenv.github.io/autocomplete-submit-example/>)
+(<https://haroenv.github.io/autocomplete-submit-example/> is the same Pages site
+and redirects there)
 
 Type `phone`. The panel fills with **Suggestions** (Query Suggestions — records
 that are themselves queries) and **Products** (records that are things). Click a
